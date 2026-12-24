@@ -18,7 +18,7 @@ jobs:
           node-version: 22
       - name: 도구 설치 (Electron · 설치 파일 도구 · 글꼴)
         working-directory: desktop
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: 설치 파일 만들기
         working-directory: desktop
         run: npm run dist

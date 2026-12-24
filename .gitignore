@@ -19,3 +19,6 @@ UI_PLAN.md
 
 # 테스터 이름을 적는 파일은 올리지 않음 (공개 저장소)
 desktop/testers.txt
+
+# 도구 판 잠금 파일은 올리지 않음 (깃허브가 설치할 때 새로 맞춤)
+desktop/package-lock.json
