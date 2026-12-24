@@ -1,0 +1,34 @@
+# 데스크톱 설치 파일 만들기 (윈도우)
+#  - Actions 탭에서 "Run workflow" 로 직접 돌리면: 설치 파일이 그 실행의 Artifacts 에 올라옴
+#  - v0.4.0 같은 태그를 올리면: 설치 파일이 Releases 에도 붙음 (친구에게는 그 주소를 줌)
+name: 데스크톱 설치 파일
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 도구 설치 (Electron · 설치 파일 도구 · 글꼴)
+        working-directory: desktop
+        run: npm ci
+      - name: 설치 파일 만들기
+        working-directory: desktop
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoomLedger-Setup
+          path: desktop/release/*.exe
+          if-no-files-found: error
+      - name: 릴리스에 붙이기 (태그를 올렸을 때만)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop/release/*.exe

@@ -1,0 +1,21 @@
+# 만들어지는 것 (빌드 결과 · 설치한 도구)
+node_modules/
+dist/
+site/
+desktop/app/
+desktop/jsc/
+desktop/release/
+desktop/fonts/
+qa/out/
+__pycache__/
+*.pyc
+
+# 기획 · 작업 문서와 옛 파일은 저장소에 올리지 않음 (D:\savings-room 과 노션 · 프로젝트 문서에만 둠)
+docs/
+HANDOFF.md
+HANDOFF_기록.md
+UI_PLAN.md
+방구석 가계부.html
+
+# 테스터 이름을 적는 파일은 올리지 않음 (공개 저장소)
+desktop/testers.txt
