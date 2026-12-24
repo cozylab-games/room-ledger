@@ -40,6 +40,8 @@
 | `src/room.js` | 도트 방 그리기. 가구 위치는 맨 위 `LAYOUT_DEFAULT` 표 한 곳 |
 | `src/ui-icons.js` | 도트 아이콘 20개와 도트 말풍선 (`docs/ui/ui-icons.js` 복사본, `window.UIIcons`) |
 | `src/engine.js` | 방 단계 계산. 기준 숫자는 맨 위 `CONFIG` 한 곳 |
+| `web/` · `site/` | 휴대폰 웹 링크용. `node tools/build.js --web`이 `web/`(홈 화면 아이콘 · 이름표)과 화면 파일 하나를 `site/`에 만듦. GitHub Pages가 `site/`를 올림 (`.github/workflows/pages.yml`) |
+| `.github/workflows/desktop.yml` | GitHub에서 윈도우 설치 파일 만들기 (Actions에서 직접 돌리거나 `v0.4.0` 태그) |
 | `src/net.js` | 친구 서버 연결 (Firebase 익명 로그인 + Firestore). 데스크톱 앱 실제 기록 모드에서만 씀. 설명 `docs/서버_친구.md`, 보안 규칙 `docs/firestore.rules` |
 | `src/app.js` | 화면 5개, 기록 시트, 편집 시트, 저장, 매일 8시 갱신, 편지·집배원, 데스크톱 모드. 테스트·예시 전용 코드는 `/*@test*/ ~ /*@end*/` 구간 (배포판에서 빠짐) |
 | `src/art/` | 특별 단계 방 그림과 움직임 층 (`docs/ui/rooms/`에서 복사), 특별 방 가구별 조각 42장(`docs/dots/6_특별방_조각`에서 복사 — 방은 이 조각으로 그림), 감옥 탈출 축하 효과 `fx_jail_out`, 공유 아이콘. 빌드할 때 화면 파일 안에 넣음 |
