@@ -2760,7 +2760,11 @@
     // 방: 짧게 누르면 열기/닫기, 누른 채 끌면 위치 이동
     const wrap = $('#roomWrap'); let down = null;
     wrap.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button:not(#mailBtn), .slot-mark')) return; if (placing) return; down = { x: e.clientX, y: e.clientY, sx: desk.x, sb: desk.roomBottom, moved: false }; wrap.setPointerCapture(e.pointerId); });
+    // 끌기 끝내기: 마우스를 뗀 신호를 못 받았을 때(다른 창으로 넘어감 등)도 방이 마우스를 따라다니지 않게 함
+    const dropDrag = () => { if (!down) return; const moved = down.moved; down = null; if (moved) lsSet(POS, { x: desk.x, b: desk.roomBottom }); };
+    wrap.addEventListener('pointercancel', dropDrag); wrap.addEventListener('lostpointercapture', () => setTimeout(dropDrag, 0)); window.addEventListener('blur', dropDrag);
     wrap.addEventListener('pointermove', e => {
+      if (down && e.pointerType === 'mouse' && e.buttons === 0) { dropDrag(); return; }
       if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (!down.moved && Math.hypot(dx, dy) < 5) return;
       down.moved = true; desk.x = down.sx + dx; desk.roomBottom = down.sb + dy; apply(desk.state === 'open' ? 1 : 0, desk.state === 'open' ? 1 : 0);

@@ -40,6 +40,8 @@ function createWindow() {
     transparent: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
     hasShadow: false, skipTaskbar: true, alwaysOnTop: !!prefs.alwaysOnTop, show: false, backgroundColor: '#00000000',
     title: '방구석 가계부',
+    // 도구 창(toolbar): 크롬·엣지가 '이 창에 완전히 가려졌다'고 보고 영상을 멈추는 일을 막음 (도구 창은 가림 계산에서 빠짐). Alt+Tab 목록에도 안 나옴
+    ...(process.platform === 'win32' ? { type: 'toolbar' } : {}),
     webPreferences: {
       preload: path.join(ROOT, 'boot-preload.js'),
       contextIsolation: true, nodeIntegration: false, sandbox: false, // preload 가 바이트코드를 불러야 해서 sandbox 끔 (화면 쪽에는 Node 없음)
