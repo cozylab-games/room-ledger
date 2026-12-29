@@ -152,7 +152,7 @@ with sync_playwright() as pw:
     s.tick('2026-12-05T08:10:00+09:00'); s.ok('인터넷이 끊기면 오류 없이 건너뜀', not [l for l in s.ls()['letters'] if l['kind'] == 'news' and l['key'] == '2026-12-05'])
     s.p.evaluate("window.__cmd('open')"); s.p.wait_for_timeout(100); s.p.click('#gearBtn')
     info = s.p.locator('#p-settings').inner_text()
-    s.ok('앱 정보: 버전 · 글꼴 라이선스 · 저작권', '방구석 가계부 0.4.0' in info and 'Noto Sans KR (SIL OFL 1.1)' in info and '© 2026 임수. 무단 복제·수정·재배포 금지' in info, info[-160:])
+    s.ok('앱 정보: 버전 · 글꼴 라이선스 · 저작권', ('방구석 가계부 ' + __import__('json').load(open(ROOT / 'desktop' / 'package.json', encoding='utf8'))['version']) in info and 'Noto Sans KR (SIL OFL 1.1)' in info and '© 2026 임수. 무단 복제·수정·재배포 금지' in info, info[-160:])
     s.p.screenshot(path=str(OUT / 'feat_desktop_settings.png'))
     s.close()
     # 웹에서는 글꼴 줄 없음 (글꼴 파일을 넣지 않음)
