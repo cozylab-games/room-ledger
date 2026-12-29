@@ -32,6 +32,7 @@
     const e = document.createElement(tag);
     for (const k in (props || {})) {
       const v = props[k];
+      if (k === 'inputmode' && APP) continue; // 데스크톱 앱: 숫자 칸 표시를 빼 둠 — 윈도우 한글 입력기가 숫자 칸에 들어가면 영문으로 바뀌어 다음 메모 칸까지 영문으로 남음. 숫자 자판은 휴대폰에서만 필요
       if (k === 'class') e.className = v;
       else if (k === 'text') e.textContent = v;
       else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
